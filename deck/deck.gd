@@ -88,7 +88,7 @@ func _update_battle_pile_suppression() -> void:
 
 func _update_battle_pile_attacks(_atks) -> void:
 	atks = _atks
-	Events.update_confirm_button.emit(atks)
+	Events.update_confirm_button.emit(caps, atks)
 
 func _party_card_clicked(card: Card) -> void:
 	if is_attacking and caps + card.caps > 10:

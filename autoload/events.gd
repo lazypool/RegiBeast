@@ -3,7 +3,7 @@ class_name EventBus extends Node
 @warning_ignore("unused_signal")
 signal battle_cards_discard()
 @warning_ignore("unused_signal")
-signal update_confirm_button(atks: int)
+signal update_confirm_button(caps: int, atks: int)
 @warning_ignore("unused_signal")
 signal update_boss_attacks(atks: int)
 @warning_ignore("unused_signal")

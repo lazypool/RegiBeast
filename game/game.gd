@@ -63,8 +63,8 @@ func _update_boss_suit(_suit: Card.SUIT) -> void:
 	boss_suit = _suit
 	Events.update_boss_suit.emit(boss_suit)
 
-func _update_confirm_button(atks: int) -> void:
-	confirm_button.visible = atks > 0 or (not is_attacking and atks >= boss_atks)
+func _update_confirm_button(caps: int, atks: int) -> void:
+	confirm_button.visible = caps > 0 and (atks > 0 or (not is_attacking and atks >= boss_atks))
 	confirm_button.disabled = not is_attacking and atks < boss_atks
 	confirm_button.text = "进攻！" if is_attacking else (
 		"防守！（点数不足）" if atks < boss_atks else "防守！")
@@ -100,4 +100,4 @@ func _on_confirm_button_pressed() -> void:
 			Events.regicide_triggered.emit()
 		Events.battle_cards_discard.emit()
 		await card_deck.pop_boss()
-	_update_confirm_button(0)
+	_update_confirm_button(0, 0)
