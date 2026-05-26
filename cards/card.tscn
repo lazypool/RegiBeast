@@ -1,0 +1,220 @@
+[gd_scene format=3 uid="uid://byv5sjgfq2mpc"]
+
+[ext_resource type="Script" uid="uid://byko6ofdjffos" path="res://cards/card.gd" id="1_4k7q8"]
+[ext_resource type="Texture2D" uid="uid://bondtfkk8jy7" path="res://cards/artwork/basic.svg" id="1_ivai2"]
+[ext_resource type="Texture2D" uid="uid://gukrmvij0upx" path="res://icon.svg" id="2_nwofj"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5k631"]
+bg_color = Color(0.96862745, 0.972549, 0.9529412, 1)
+corner_radius_top_left = 13
+corner_radius_top_right = 13
+corner_radius_bottom_right = 13
+corner_radius_bottom_left = 13
+
+[node name="Card" type="Control" unique_id=719394379 node_paths=PackedStringArray("card_face", "card_back", "suit_icons", "rank_icons", "banned_icons", "character_portrait")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 100.0
+offset_bottom = 140.0
+mouse_filter = 1
+script = ExtResource("1_4k7q8")
+card_face = NodePath("CardFaceContainer")
+card_back = NodePath("CardBackContainer")
+suit_icons = [NodePath("CardFaceContainer/CardFace/UpSuitRankContainer/SkillAnimationContainer/SuitPartContainer/SuitIcon"), NodePath("CardFaceContainer/CardFace/DownSuitRankContainer/VBoxContainer/SuitPartContainer/SuitIcon")]
+rank_icons = [NodePath("CardFaceContainer/CardFace/UpSuitRankContainer/SkillAnimationContainer/RankPartContainer/RankIcon"), NodePath("CardFaceContainer/CardFace/DownSuitRankContainer/VBoxContainer/RankPartContainer/RankIcon")]
+banned_icons = [NodePath("CardFaceContainer/CardFace/UpSuitRankContainer/SkillAnimationContainer/SuitPartContainer/BannedIcon"), NodePath("CardFaceContainer/CardFace/DownSuitRankContainer/VBoxContainer/SuitPartContainer/BannedIcon")]
+character_portrait = NodePath("CardFaceContainer/CardFace/CharacterPortrait")
+
+[node name="CardFaceContainer" type="SubViewportContainer" parent="." unique_id=927930090]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+
+[node name="CardFace" type="SubViewport" parent="CardFaceContainer" unique_id=892421275]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(100, 140)
+render_target_update_mode = 4
+
+[node name="CorlorRect" type="PanelContainer" parent="CardFaceContainer/CardFace" unique_id=365960808]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_5k631")
+
+[node name="UpSuitRankContainer" type="MarginContainer" parent="CardFaceContainer/CardFace" unique_id=1004829026]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 4
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 7
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 7
+
+[node name="SkillAnimationContainer" type="VBoxContainer" parent="CardFaceContainer/CardFace/UpSuitRankContainer" unique_id=1975003204]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(17, 34)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_constants/separation = 16
+
+[node name="RankPartContainer" type="CenterContainer" parent="CardFaceContainer/CardFace/UpSuitRankContainer/SkillAnimationContainer" unique_id=70816497]
+layout_mode = 2
+
+[node name="RankIcon" type="Sprite2D" parent="CardFaceContainer/CardFace/UpSuitRankContainer/SkillAnimationContainer/RankPartContainer" unique_id=100674457]
+self_modulate = Color(1, 0, 0, 1)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_ivai2")
+centered = false
+hframes = 5
+vframes = 4
+frame = 2
+region_rect = Rect2(324, 245, 47, 61)
+
+[node name="SuitPartContainer" type="CenterContainer" parent="CardFaceContainer/CardFace/UpSuitRankContainer/SkillAnimationContainer" unique_id=1884049335]
+layout_mode = 2
+
+[node name="SuitIcon" type="Sprite2D" parent="CardFaceContainer/CardFace/UpSuitRankContainer/SkillAnimationContainer/SuitPartContainer" unique_id=975753398]
+self_modulate = Color(0.9647059, 0, 0, 1)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_ivai2")
+centered = false
+hframes = 5
+vframes = 4
+region_rect = Rect2(324, 245, 47, 61)
+
+[node name="BannedIcon" type="Sprite2D" parent="CardFaceContainer/CardFace/UpSuitRankContainer/SkillAnimationContainer/SuitPartContainer" unique_id=1967659574]
+self_modulate = Color(0, 0.03529412, 0.011764706, 1)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_ivai2")
+centered = false
+hframes = 5
+vframes = 4
+frame = 8
+region_rect = Rect2(324, 245, 47, 61)
+
+[node name="DownSuitRankContainer" type="MarginContainer" parent="CardFaceContainer/CardFace" unique_id=584670732]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 7
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 7
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CardFaceContainer/CardFace/DownSuitRankContainer" unique_id=929370122]
+custom_minimum_size = Vector2(17, 34)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_constants/separation = 16
+
+[node name="SuitPartContainer" type="CenterContainer" parent="CardFaceContainer/CardFace/DownSuitRankContainer/VBoxContainer" unique_id=2082675083]
+layout_mode = 2
+
+[node name="SuitIcon" type="Sprite2D" parent="CardFaceContainer/CardFace/DownSuitRankContainer/VBoxContainer/SuitPartContainer" unique_id=1468503336]
+self_modulate = Color(0.9647059, 0, 0, 1)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_ivai2")
+centered = false
+flip_v = true
+hframes = 5
+vframes = 4
+region_rect = Rect2(324, 245, 47, 61)
+
+[node name="BannedIcon" type="Sprite2D" parent="CardFaceContainer/CardFace/DownSuitRankContainer/VBoxContainer/SuitPartContainer" unique_id=1939754004]
+self_modulate = Color(0, 0.03529412, 0.011764706, 1)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_ivai2")
+centered = false
+hframes = 5
+vframes = 4
+frame = 8
+region_rect = Rect2(324, 245, 47, 61)
+
+[node name="RankPartContainer" type="CenterContainer" parent="CardFaceContainer/CardFace/DownSuitRankContainer/VBoxContainer" unique_id=1923619595]
+layout_mode = 2
+
+[node name="RankIcon" type="Sprite2D" parent="CardFaceContainer/CardFace/DownSuitRankContainer/VBoxContainer/RankPartContainer" unique_id=760303902]
+self_modulate = Color(1, 0, 0, 1)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_ivai2")
+centered = false
+flip_v = true
+hframes = 5
+vframes = 4
+frame = 2
+region_rect = Rect2(324, 245, 47, 61)
+
+[node name="CharacterPortrait" type="TextureRect" parent="CardFaceContainer/CardFace" unique_id=421086262]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_nwofj")
+expand_mode = 2
+flip_h = true
+
+[node name="CardBackContainer" type="SubViewportContainer" parent="." unique_id=338238837]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+
+[node name="CardBack" type="SubViewport" parent="CardBackContainer" unique_id=447006443]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(100, 140)
+render_target_update_mode = 4
+
+[node name="CorlorRect" type="PanelContainer" parent="CardBackContainer/CardBack" unique_id=430003426]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_5k631")
+
+[node name="IconTexture" type="TextureRect" parent="CardBackContainer/CardBack" unique_id=296351909]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_nwofj")
+expand_mode = 2
+
+[node name="CardClickButton" type="Button" parent="." unique_id=660281938]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+flat = true
+
+[connection signal="mouse_entered" from="CardClickButton" to="." method="_on_card_click_button_mouse_entered"]
+[connection signal="mouse_exited" from="CardClickButton" to="." method="_on_card_click_button_mouse_exited"]
+[connection signal="pressed" from="CardClickButton" to="." method="_on_card_click_button_pressed"]

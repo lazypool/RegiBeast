@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://ch4y0adaoon1x"]
+
+[ext_resource type="Script" uid="uid://bj8p5gsenqyne" path="res://deck/deck.gd" id="1_iau1w"]
+[ext_resource type="PackedScene" uid="uid://byv5sjgfq2mpc" path="res://cards/card.tscn" id="2_rqbxk"]
+[ext_resource type="PackedScene" uid="uid://cr6amqu5jvl8s" path="res://deck/stack/stack.tscn" id="3_8n6od"]
+[ext_resource type="PackedScene" uid="uid://ctsw2k83tr6ia" path="res://deck/pile/pile.tscn" id="4_8n6od"]
+[ext_resource type="Texture2D" uid="uid://3uhlfu4730wa" path="res://deck/zones.svg" id="4_878yv"]
+
+[node name="Deck" type="Control" unique_id=1067890534 node_paths=PackedStringArray("castle_stack", "grave_stack", "bar_stack", "battle_pile", "party_pile")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_iau1w")
+card_scene = ExtResource("2_rqbxk")
+castle_stack = NodePath("CastleStack")
+grave_stack = NodePath("GraveStack")
+bar_stack = NodePath("BarStack")
+battle_pile = NodePath("BattlePile")
+party_pile = NodePath("PartyPile")
+
+[node name="CastleStack" parent="." unique_id=2135982705 instance=ExtResource("3_8n6od")]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 160.0
+offset_right = 200.0
+offset_bottom = 325.0
+
+[node name="CastleStackIcon" type="Sprite2D" parent="." unique_id=1578792463]
+modulate = Color(0.9882353, 0.9882353, 0.93333334, 1)
+z_index = 999
+position = Vector2(220, 160)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("4_878yv")
+hframes = 3
+vframes = 2
+
+[node name="GraveStack" parent="." unique_id=1079962927 instance=ExtResource("3_8n6od")]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 360.0
+offset_right = 200.0
+offset_bottom = 525.0
+
+[node name="GraveStackIcon" type="Sprite2D" parent="." unique_id=511974344]
+modulate = Color(0.84705883, 0.95686275, 0.99215686, 1)
+z_index = 999
+position = Vector2(220, 360)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("4_878yv")
+hframes = 3
+vframes = 2
+frame = 1
+
+[node name="BarStack" parent="." unique_id=758773948 instance=ExtResource("3_8n6od")]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 560.0
+offset_right = 200.0
+offset_bottom = 725.0
+
+[node name="BarStackIcon" type="Sprite2D" parent="." unique_id=1694834017]
+modulate = Color(0.98039216, 0.8862745, 0.78039217, 1)
+z_index = 999
+position = Vector2(220, 560)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("4_878yv")
+hframes = 3
+vframes = 2
+frame = 2
+
+[node name="BattlePile" parent="." unique_id=335541531 instance=ExtResource("4_8n6od")]
+layout_mode = 0
+offset_left = 580.0
+offset_top = 630.0
+offset_right = 580.0
+offset_bottom = 630.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+max_len = 530.0
+
+[node name="BattlePileIcon" type="Sprite2D" parent="." unique_id=1463499369]
+modulate = Color(0.91764706, 0.99215686, 0.98039216, 1)
+z_index = 999
+position = Vector2(920, 560)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("4_878yv")
+hframes = 3
+vframes = 2
+frame = 4
+
+[node name="PartyPile" parent="." unique_id=1703328295 instance=ExtResource("4_8n6od")]
+layout_mode = 0
+offset_left = 480.0
+offset_top = 850.0
+offset_right = 480.0
+offset_bottom = 850.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="PartyPileIcon" type="Sprite2D" parent="." unique_id=33173016]
+modulate = Color(0.9882353, 0.8627451, 0.8627451, 1)
+z_index = 999
+position = Vector2(920, 780)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("4_878yv")
+hframes = 3
+vframes = 2
+frame = 3

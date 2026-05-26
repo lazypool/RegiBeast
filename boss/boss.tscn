@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://bixabliefp2a"]
+
+[ext_resource type="Script" uid="uid://bdlv176sdv0f0" path="res://boss/boss.gd" id="1_b105h"]
+[ext_resource type="Texture2D" uid="uid://68bplbh6pfqn" path="res://boss/artwork/portraits/morgan.png" id="2_yy71b"]
+[ext_resource type="Texture2D" uid="uid://bondtfkk8jy7" path="res://cards/artwork/basic.svg" id="3_yy71b"]
+[ext_resource type="PackedScene" uid="uid://tlpm7s52url6" path="res://boss/diaglog/diaglog.tscn" id="4_270ai"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yy71b"]
+atlas = ExtResource("2_yy71b")
+region = Rect2(248, 232, 288, 304)
+
+[node name="Boss" type="Control" unique_id=1094173750 node_paths=PackedStringArray("attack_label", "life_label", "suit_sprite", "diaglog_buddle")]
+custom_minimum_size = Vector2(400, 400)
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_b105h")
+attack_label = NodePath("BossContainer/HBoxContainer/BossAttackLabel")
+life_label = NodePath("BossContainer/HBoxContainer/BossLifeLabel")
+suit_sprite = NodePath("BossContainer/BossPortrait/MarginContainer/CenterContainer/SuitSprite2D")
+diaglog_buddle = NodePath("DiaglogBubble")
+
+[node name="BossContainer" type="VBoxContainer" parent="." unique_id=682570391]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -144.0
+offset_top = -198.0
+offset_right = 144.0
+offset_bottom = 198.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="BossPortrait" type="TextureRect" parent="BossContainer" unique_id=1919679391]
+layout_mode = 2
+texture = SubResource("AtlasTexture_yy71b")
+
+[node name="MarginContainer" type="MarginContainer" parent="BossContainer/BossPortrait" unique_id=1529735049]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+
+[node name="CenterContainer" type="CenterContainer" parent="BossContainer/BossPortrait/MarginContainer" unique_id=362466681]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+
+[node name="SuitSprite2D" type="Sprite2D" parent="BossContainer/BossPortrait/MarginContainer/CenterContainer" unique_id=1230582090]
+texture = ExtResource("3_yy71b")
+hframes = 5
+vframes = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="BossContainer" unique_id=1438121047]
+layout_mode = 2
+theme_override_constants/separation = 80
+alignment = 1
+
+[node name="BossLifeLabel" type="Label" parent="BossContainer/HBoxContainer" unique_id=1549922306]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "  "
+
+[node name="BossAttackLabel" type="Label" parent="BossContainer/HBoxContainer" unique_id=1917421964]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "  "
+
+[node name="DiaglogBubble" parent="." unique_id=398160388 instance=ExtResource("4_270ai")]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 50.0
+offset_right = 50.0
+grow_vertical = 2

@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://tlpm7s52url6"]
+
+[ext_resource type="Script" uid="uid://cw6j5og2lqckk" path="res://boss/diaglog/diaglog.gd" id="1_dmufk"]
+[ext_resource type="Script" uid="uid://cjc5iguiky51w" path="res://boss/diaglog/arrow.gd" id="1_yfp0t"]
+[ext_resource type="FontFile" uid="uid://cgrtlrq0tefc" path="res://boss/diaglog/lxgw.ttf" id="3_xav4r"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yfp0t"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 30
+
+[node name="Diaglog" type="Control" unique_id=398160388 node_paths=PackedStringArray("diaglog_text", "arrow_control")]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_dmufk")
+diaglog_text = NodePath("MarginContainer/MarginContainer/SpeechLabel")
+arrow_control = NodePath("MarginContainer/BubblePanel/Arrow")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1995783215]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -196.0
+offset_top = -195.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="BubblePanel" type="Panel" parent="MarginContainer" unique_id=1708265703]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_yfp0t")
+
+[node name="Arrow" type="Control" parent="MarginContainer/BubblePanel" unique_id=208768734]
+custom_minimum_size = Vector2(25, 20)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+script = ExtResource("1_yfp0t")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer" unique_id=1549008827]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="SpeechLabel" type="Label" parent="MarginContainer/MarginContainer" unique_id=1627602622]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_xav4r")
+text = "这是很长的一段话，目前没有边框，没有边界，对于中文来说，不存在自动换行的方法，如果文本变得非常长，唯一的办法就是让对话框也相应地变得更长，通常可以采用容器"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 1

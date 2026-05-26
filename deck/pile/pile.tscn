@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://ctsw2k83tr6ia"]
+
+[ext_resource type="Script" uid="uid://cte7lvrafd8xb" path="res://deck/pile/pile.gd" id="1_ebf4s"]
+
+[node name="Pile" type="Control" unique_id=335541531]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_ebf4s")
