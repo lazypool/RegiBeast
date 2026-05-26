@@ -18,6 +18,7 @@ func say(text: String) -> void:
 	diaglog_buddle.pop_out()
 
 func _update_boss_attacks(atks: int) -> void:
+	atks = max(0, atks)
 	attack_label.text = "%d" % atks
 
 func _update_boss_life(life: int) -> void:
