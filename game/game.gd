@@ -64,7 +64,7 @@ func _update_boss_suit(_suit: Card.SUIT) -> void:
 	Events.update_boss_suit.emit(boss_suit)
 
 func _update_confirm_button(caps: int, atks: int) -> void:
-	confirm_button.visible = caps > 0 and (atks > 0 or (not is_attacking and atks >= boss_atks))
+	confirm_button.visible = caps > 0 or (not is_attacking and atks >= boss_atks)
 	confirm_button.disabled = not is_attacking and atks < boss_atks
 	confirm_button.text = "进攻！" if is_attacking else (
 		"防守！（点数不足）" if atks < boss_atks else "防守！")
