@@ -1,4 +1,4 @@
-extends Node
+class_name EventBus extends Node
 
 @warning_ignore("unused_signal")
 signal battle_cards_discard()

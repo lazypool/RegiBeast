@@ -1,4 +1,4 @@
-extends Control
+class_name DialogBubbleArrow extends Control
 
 @export var fill_color: Color = Color.WHITE
 @export var stroke_color: Color = Color.WHITE

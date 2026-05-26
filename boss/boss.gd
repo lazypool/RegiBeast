@@ -1,4 +1,4 @@
-extends Control
+class_name Boss extends Control
 
 @export var attack_label: Label
 @export var life_label: Label
