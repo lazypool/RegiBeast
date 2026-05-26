@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ch4y0adaoon1x"]
 
 [ext_resource type="Script" uid="uid://bj8p5gsenqyne" path="res://deck/deck.gd" id="1_iau1w"]
-[ext_resource type="PackedScene" uid="uid://byv5sjgfq2mpc" path="res://cards/card.tscn" id="2_rqbxk"]
+[ext_resource type="PackedScene" uid="uid://byv5sjgfq2mpc" path="res://card/card.tscn" id="2_rqbxk"]
 [ext_resource type="PackedScene" uid="uid://cr6amqu5jvl8s" path="res://deck/stack/stack.tscn" id="3_8n6od"]
 [ext_resource type="PackedScene" uid="uid://ctsw2k83tr6ia" path="res://deck/pile/pile.tscn" id="4_8n6od"]
 [ext_resource type="Texture2D" uid="uid://3uhlfu4730wa" path="res://deck/zones.svg" id="4_878yv"]
