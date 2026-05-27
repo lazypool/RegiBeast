@@ -40,8 +40,6 @@ func _battle_settlement() -> void:
 	if boss_suit != Card.SUIT.DIAMOND:
 		await _play_suit_animation(Card.SUIT.DIAMOND)
 		Events.recruitment_triggered.emit(suit_points[Card.SUIT.DIAMOND])
-	card_deck.caps = 0
-	card_deck.atks = 0
 
 func _update_boss_info(card: Card) -> void:
 	boss_atks = card.atks
@@ -50,6 +48,7 @@ func _update_boss_info(card: Card) -> void:
 	Events.new_boss_created.emit(card)
 	is_attacking = true
 	card_deck.is_attacking = is_attacking
+	_update_confirm_button(0, 0)
 
 func _update_boss_atks(_atks: int) -> void:
 	boss_atks = _atks
@@ -93,6 +92,7 @@ func _on_confirm_button_pressed() -> void:
 		card_deck.is_attacking = is_attacking
 		for i in range(battle_cards.size()):
 			battle_cards[i].suppress(true)
+		card_deck.update_caps_atks(0, 0)
 	else:
 		if boss_life == 0:
 			Events.rehabilitation_triggered.emit()
@@ -100,4 +100,3 @@ func _on_confirm_button_pressed() -> void:
 			Events.regicide_triggered.emit()
 		Events.battle_cards_discard.emit()
 		await card_deck.pop_boss()
-	_update_confirm_button(0, 0)

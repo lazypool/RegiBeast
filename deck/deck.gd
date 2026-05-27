@@ -7,11 +7,8 @@ class_name CardDeck extends Control
 @export var battle_pile: CardPile
 @export var party_pile: CardPile
 
-var caps: int = 0:
-	set = _update_party_pile_suppression
-var atks: int = 0:
-	set = _update_battle_pile_attacks
-
+var caps: int = 0
+var atks: int = 0
 var cards: Array[Card]
 var is_attacking: bool = true
 var boss_card: Card
@@ -41,6 +38,14 @@ func pop_boss() -> void:
 	remove_child(boss_card)
 	boss_card.modulate = Color.WHITE
 	Events.boss_card_selected.emit(boss_card)
+
+func update_caps_atks(_caps, _atks) -> void:
+	caps = _caps
+	atks = _atks
+	Events.update_confirm_button.emit(caps, atks)
+	for i in range(party_pile.cards.size()):
+		var card: Card = party_pile.cards[i]
+		card.suppress(is_attacking and caps + card.caps > 10)
 	
 func _build_deck() -> void:
 	for suit in Card.SUIT.values():
@@ -73,34 +78,14 @@ func _init_party() -> void:
 		card.moveto(Card.ZONE.PARTY)
 	party_pile.arrange()
 
-func _update_party_pile_suppression(_caps: int) -> void:
-	caps = _caps
-	if not is_attacking:
-		return
-	for i in range(party_pile.cards.size()):
-		var card: Card = party_pile.cards[i]
-		card.suppress(caps + card.caps > 10)
-
-func _update_battle_pile_suppression() -> void:
-	for i in range(battle_pile.cards.size()):
-		var card: Card = battle_pile.cards[i]
-		card.suppress(false)
-
-func _update_battle_pile_attacks(_atks) -> void:
-	atks = _atks
-	Events.update_confirm_button.emit(caps, atks)
-
 func _party_card_clicked(card: Card) -> void:
-	if is_attacking and caps + card.caps > 10:
-		return
 	card.scale = Vector2(1.0, 1.0)
 	party_pile.remove(card)
 	party_pile.arrange()
 	card.moveto(Card.ZONE.BATTLE)
 	battle_pile.add(card)
 	battle_pile.arrange()
-	caps += card.caps
-	atks += card.atks
+	update_caps_atks(caps + card.caps, atks + card.atks)
 	
 func _battle_card_clicked(card: Card) -> void:
 	card.scale = Vector2(1.0, 1.0)
@@ -109,18 +94,16 @@ func _battle_card_clicked(card: Card) -> void:
 	card.moveto(card.ZONE.PARTY)
 	party_pile.add(card)
 	party_pile.arrange()
-	caps -= card.caps
-	atks -= card.atks
+	update_caps_atks(caps - card.caps, atks - card.atks)
 
 func _battle_cards_discard() -> void:
-	_update_battle_pile_suppression()
 	while battle_pile.cards.size() > 0:
 		var card: Card = battle_pile.pop()
+		card.suppress(false)
 		card.moveto(card.ZONE.GRAVE)
 		grave_stack.add(card)
-	caps = 0
-	atks = 0
 	grave_stack.arrange()
+	update_caps_atks(0, 0)
 
 func _resurrection_triggered(n: int) -> void:
 	for i in range(min(n, grave_stack.cards.size())):
