@@ -47,7 +47,7 @@ func _update_boss_info(card: Card) -> void:
 	boss_suit = card.suit
 	Events.new_boss_created.emit(card)
 	is_attacking = true
-	card_deck.update_is_atacking(true)
+	card_deck.update_is_attacking(true)
 	_update_confirm_button(0, 0)
 
 func _update_boss_atks(_atks: int) -> void:
@@ -89,7 +89,7 @@ func _on_confirm_button_pressed() -> void:
 		Events.battle_cards_discard.emit()
 	if boss_life > 0:
 		is_attacking = not is_attacking
-		card_deck.update_is_atacking(is_attacking)
+		card_deck.update_is_attacking(is_attacking)
 		for i in range(battle_cards.size()):
 			battle_cards[i].suppress(true)
 		card_deck.update_caps_atks(0, 0)

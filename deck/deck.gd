@@ -49,7 +49,7 @@ func update_caps_atks(_caps, _atks) -> void:
 		var card: Card = party_pile.cards[i]
 		card.suppress(is_attacking and caps + card.caps > 10)
 
-func update_is_atacking(_is_attacking: bool) -> void:
+func update_is_attacking(_is_attacking: bool) -> void:
 	is_attacking = _is_attacking
 	battle_icon_sword.visible = is_attacking
 	battle_icon_shield.visible = not is_attacking
