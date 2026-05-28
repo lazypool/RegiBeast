@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dfj1k653llhj0" path="res://game/game.gd" id="1_l1rk1"]
 [ext_resource type="PackedScene" uid="uid://ch4y0adaoon1x" path="res://deck/deck.tscn" id="2_vasa2"]
 [ext_resource type="PackedScene" uid="uid://bixabliefp2a" path="res://boss/boss.tscn" id="3_h7iqs"]
+[ext_resource type="PackedScene" uid="uid://drccbh6qlihfj" path="res://hud/hud.tscn" id="4_4fuuu"]
 
 [node name="Game" type="Control" unique_id=1444422872 node_paths=PackedStringArray("confirm_button", "card_deck")]
 layout_mode = 3
@@ -14,6 +15,9 @@ grow_vertical = 2
 script = ExtResource("1_l1rk1")
 confirm_button = NodePath("ConfirmButton")
 card_deck = NodePath("CardDeck")
+
+[node name="Hud" parent="." unique_id=877435404 instance=ExtResource("4_4fuuu")]
+layout_mode = 1
 
 [node name="ConfirmButton" type="Button" parent="." unique_id=1285585113]
 visible = false

@@ -1,0 +1,720 @@
+[gd_scene format=3 uid="uid://dyg7njhxkxoig"]
+
+[ext_resource type="Script" uid="uid://boori0rr5hgh1" path="res://hud/tutorial/tutorial.gd" id="1_rajus"]
+[ext_resource type="Texture2D" uid="uid://ln3io105gnro" path="res://hud/assets/ui.png" id="2_cokff"]
+[ext_resource type="Texture2D" uid="uid://gukrmvij0upx" path="res://icon.svg" id="3_ihffr"]
+[ext_resource type="FontFile" uid="uid://d46dnu5sxg8h" path="res://hud/assets/lemizx.ttf" id="4_tc5cb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ihffr"]
+atlas = ExtResource("2_cokff")
+region = Rect2(125, 332, 266, 152)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7hawq"]
+atlas = ExtResource("2_cokff")
+region = Rect2(56, 416, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4ssnm"]
+atlas = ExtResource("2_cokff")
+region = Rect2(88, 448, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p2sqd"]
+atlas = ExtResource("2_cokff")
+region = Rect2(88, 480, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5yga2"]
+atlas = ExtResource("2_cokff")
+region = Rect2(8, 464, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xyfcl"]
+atlas = ExtResource("2_cokff")
+region = Rect2(88, 416, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vccw3"]
+atlas = ExtResource("2_cokff")
+region = Rect2(56, 320, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h8bg1"]
+atlas = ExtResource("2_cokff")
+region = Rect2(88, 352, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_08pax"]
+atlas = ExtResource("2_cokff")
+region = Rect2(88, 384, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_26pxl"]
+atlas = ExtResource("2_cokff")
+region = Rect2(8, 368, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cnlih"]
+atlas = ExtResource("2_cokff")
+region = Rect2(88, 320, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tc5cb"]
+atlas = ExtResource("2_cokff")
+region = Rect2(808, 624, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i41lg"]
+atlas = ExtResource("2_cokff")
+region = Rect2(808, 592, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fygwt"]
+atlas = ExtResource("2_cokff")
+region = Rect2(856, 624, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ti7qu"]
+atlas = ExtResource("2_cokff")
+region = Rect2(856, 592, 32, 16)
+
+[node name="Tutorial" type="Control" unique_id=606585681 node_paths=PackedStringArray("chapter_containers", "chapter_buttons", "chapter_tags", "left_pagenote", "right_pagenote")]
+z_index = 4096
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("1_rajus")
+chapter_containers = [NodePath("Chapter1"), NodePath("Chapter2"), NodePath("Chapter3"), NodePath("Chapter4"), NodePath("Chapter5")]
+chapter_buttons = [NodePath("ButtonsContainer/ChapterButtonsContainer/VBoxContainer/QuestionChapter"), NodePath("ButtonsContainer/ChapterButtonsContainer/VBoxContainer/CrownChapter"), NodePath("ButtonsContainer/ChapterButtonsContainer/VBoxContainer/SwordChapter"), NodePath("ButtonsContainer/ChapterButtonsContainer/VBoxContainer/PotionChapter"), NodePath("ButtonsContainer/ChapterButtonsContainer/VBoxContainer/SheildChapter")]
+chapter_tags = [NodePath("ButtonsContainer/ChapterTagsContainer/VBoxContainer/QuestionChapter"), NodePath("ButtonsContainer/ChapterTagsContainer/VBoxContainer/CrownChapter"), NodePath("ButtonsContainer/ChapterTagsContainer/VBoxContainer/SwordChapter"), NodePath("ButtonsContainer/ChapterTagsContainer/VBoxContainer/PotionChapter"), NodePath("ButtonsContainer/ChapterTagsContainer/VBoxContainer/SheildChapter")]
+left_pagenote = NodePath("PageNoteContainer/LeftPageNote")
+right_pagenote = NodePath("PageNoteContainer/RightPageNote")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1376853522]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -133.0
+offset_top = -76.0
+offset_right = 133.0
+offset_bottom = 76.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(3, 3)
+pivot_offset = Vector2(133, 76)
+texture = SubResource("AtlasTexture_ihffr")
+
+[node name="Chapter1" type="MarginContainer" parent="." unique_id=2024664052]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 140
+theme_override_constants/margin_top = 280
+theme_override_constants/margin_right = 140
+theme_override_constants/margin_bottom = 300
+
+[node name="Page1" type="HBoxContainer" parent="Chapter1" unique_id=643853410]
+layout_mode = 2
+theme_override_constants/separation = 110
+alignment = 1
+
+[node name="LeftPage" type="VBoxContainer" parent="Chapter1/Page1" unique_id=265595341]
+layout_mode = 2
+theme_override_constants/separation = 26
+
+[node name="HeaderLabel" type="Label" parent="Chapter1/Page1/LeftPage" unique_id=901146383]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.05490196, 0.050980393, 0.05490196, 1)
+theme_override_fonts/font = ExtResource("4_tc5cb")
+theme_override_font_sizes/font_size = 32
+text = "欢迎游玩RegiBeast"
+horizontal_alignment = 1
+
+[node name="ImageContainer" type="CenterContainer" parent="Chapter1/Page1/LeftPage" unique_id=407159820]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Chapter1/Page1/LeftPage/ImageContainer" unique_id=1821340940]
+modulate = Color(0.8039216, 0.78431374, 0.6509804, 1)
+layout_mode = 2
+texture = ExtResource("3_ihffr")
+
+[node name="ContentLabel" type="Label" parent="Chapter1/Page1/LeftPage" unique_id=1405505828]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.047058824, 0.047058824, 0.050980393, 1)
+theme_override_fonts/font = ExtResource("4_tc5cb")
+theme_override_font_sizes/font_size = 22
+text = "      欢迎来到RegiBeast，这是一款
+Rougelike策略卡牌电子游戏，改编
+自桌游《弑君者》。你将以手中的
+扑克牌为伙伴，在遥远的幻想大
+"
+clip_text = true
+max_lines_visible = 4
+
+[node name="RightPage" type="VBoxContainer" parent="Chapter1/Page1" unique_id=1308469285]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="ContentLabel1" type="Label" parent="Chapter1/Page1/RightPage" unique_id=95565587]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.047058824, 0.047058824, 0.050980393, 1)
+theme_override_fonts/font = ExtResource("4_tc5cb")
+theme_override_font_sizes/font_size = 22
+text = "陆上，踏上一条讨伐堕落王庭的
+艰险征途。"
+clip_text = true
+max_lines_visible = 12
+
+[node name="HeaderLabel" type="Label" parent="Chapter1/Page1/RightPage" unique_id=1403467784]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.05490196, 0.050980393, 0.05490196, 1)
+theme_override_fonts/font = ExtResource("4_tc5cb")
+theme_override_font_sizes/font_size = 32
+text = "故事背景"
+horizontal_alignment = 1
+
+[node name="ContentLabel2" type="Label" parent="Chapter1/Page1/RightPage" unique_id=1987236054]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.047058824, 0.047058824, 0.050980393, 1)
+theme_override_fonts/font = ExtResource("4_tc5cb")
+theme_override_font_sizes/font_size = 22
+text = "      在遥远的维斯特尼亚大陆上，
+曾经存在四个辉煌的王国：代表
+生命与治愈的红心王国，象征财
+富与智慧的方片王国，掌管战争
+与勇气的梅花王国，以及守护大
+地与秩序的黑桃王国。
+
+      四位贤明的国王共同维持着"
+clip_text = true
+max_lines_visible = 12
+
+[node name="Page2" type="HBoxContainer" parent="Chapter1" unique_id=772311025]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 110
+alignment = 1
+
+[node name="LeftPage" type="VBoxContainer" parent="Chapter1/Page2" unique_id=1617917096]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="ContentLabel" type="Label" parent="Chapter1/Page2/LeftPage" unique_id=1224369180]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.047058824, 0.047058824, 0.050980393, 1)
+theme_override_fonts/font = ExtResource("4_tc5cb")
+theme_override_font_sizes/font_size = 22
+text = "平衡，直到某一天，一个邪恶的
+术士从遥远的西方而来。他憎恨
+这片土地的繁荣，于是对王庭施
+加了无法破解的黑暗诅咒。
+
+      受到诅咒侵蚀的皇室成员们，
+心智逐渐被扭曲，曾经仁慈的君
+王变成了冷酷的暴君，高贵的皇
+后沦为散播绝望的祭司，而忠诚
+的骑士则化身为执行恐怖律法的
+刽子手。曾经象征着荣耀的四色
+王庭，如今只剩下一座被恐惧砌
+"
+clip_text = true
+
+[node name="RightPage" type="VBoxContainer" parent="Chapter1/Page2" unique_id=1925186737]
+layout_mode = 2
+
+[node name="ContentLabel" type="Label" parent="Chapter1/Page2/RightPage" unique_id=223316094]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.08627451, 0.08627451, 0.08235294, 1)
+theme_override_fonts/font = ExtResource("4_tc5cb")
+theme_override_font_sizes/font_size = 22
+text = "成的华丽牢笼。
+
+      王庭的剧变很快传遍了整片
+大陆。从四面八方赶来的冒险者
+们决定讨伐邪恶，还维斯特尼亚
+以安宁。在这支行色匆匆的队伍
+中，有独当一面的佣兵剑客、有
+追寻古老秘术的神秘法师、有渴
+望用战功重振家名的没落骑士。
+当然，也有你。
+
+      你们都是在刀锋与咒火间求"
+clip_text = true
+max_lines_visible = 12
+
+[node name="Page3" type="HBoxContainer" parent="Chapter1" unique_id=1508211374]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 110
+alignment = 1
+
+[node name="LeftPage" type="VBoxContainer" parent="Chapter1/Page3" unique_id=1650080418]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="ContentLabel" type="Label" parent="Chapter1/Page3/LeftPage" unique_id=675969266]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.047058824, 0.047058824, 0.050980393, 1)
+theme_override_fonts/font = ExtResource("4_tc5cb")
+theme_override_font_sizes/font_size = 22
+text = "生的战士，各自怀揣着不同的理
+由，汇聚于同一面旗帜之下。你
+在初期的几次遭遇战中，展现出
+了远超常人的战术天赋与临阵决
+断力，总能在绝境中找到克敌制
+胜的蹊径。因为这份在战火中淬
+炼出的领袖气质，你被众人推举
+为这支讨伐队的指挥官。
+
+      在克服了沿途的魔物伏击与
+堕落哨卫的层层封锁之后，你们
+终于抵达王城。你们选中了城外"
+clip_text = true
+
+[node name="RightPage" type="VBoxContainer" parent="Chapter1/Page3" unique_id=2081681063]
+layout_mode = 2
+
+[node name="ContentLabel" type="Label" parent="Chapter1/Page3/RightPage" unique_id=2045576715]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.08627451, 0.08627451, 0.08235294, 1)
+theme_override_fonts/font = ExtResource("4_tc5cb")
+theme_override_font_sizes/font_size = 22
+text = "一间被遗弃的旧酒馆作为讨伐队
+的临时据点。
+
+      现在，是时候向同伴们下达
+最后的指令，对王庭发动最后
+的总攻了！"
+clip_text = true
+max_lines_visible = 12
+
+[node name="Chapter2" type="MarginContainer" parent="." unique_id=20824018]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 140
+theme_override_constants/margin_top = 280
+theme_override_constants/margin_right = 140
+theme_override_constants/margin_bottom = 300
+
+[node name="Page1" type="HBoxContainer" parent="Chapter2" unique_id=1250266999]
+layout_mode = 2
+theme_override_constants/separation = 110
+alignment = 1
+
+[node name="LeftPage" type="VBoxContainer" parent="Chapter2/Page1" unique_id=2124942740]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="HeaderLabel" type="Label" parent="Chapter2/Page1/LeftPage" unique_id=435020788]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.05490196, 0.050980393, 0.05490196, 1)
+theme_override_font_sizes/font_size = 26
+text = "欢迎游玩RegiBeast"
+horizontal_alignment = 1
+
+[node name="ImageContainer" type="CenterContainer" parent="Chapter2/Page1/LeftPage" unique_id=1257147452]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Chapter2/Page1/LeftPage/ImageContainer" unique_id=2070567233]
+modulate = Color(0.8039216, 0.78431374, 0.6509804, 1)
+layout_mode = 2
+texture = ExtResource("3_ihffr")
+
+[node name="ContentLabel" type="Label" parent="Chapter2/Page1/LeftPage" unique_id=929062717]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.047058824, 0.047058824, 0.050980393, 1)
+text = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+clip_text = true
+max_lines_visible = 4
+
+[node name="RightPage" type="VBoxContainer" parent="Chapter2/Page1" unique_id=2030800113]
+layout_mode = 2
+
+[node name="ContentLabel" type="Label" parent="Chapter2/Page1/RightPage" unique_id=205133529]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.047058824, 0.047058824, 0.050980393, 1)
+text = "chapter2aaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+clip_text = true
+max_lines_visible = 12
+
+[node name="Chapter3" type="MarginContainer" parent="." unique_id=329875275]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 140
+theme_override_constants/margin_top = 280
+theme_override_constants/margin_right = 140
+theme_override_constants/margin_bottom = 300
+
+[node name="Page1" type="HBoxContainer" parent="Chapter3" unique_id=538726525]
+layout_mode = 2
+theme_override_constants/separation = 110
+alignment = 1
+
+[node name="LeftPage" type="VBoxContainer" parent="Chapter3/Page1" unique_id=136024463]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="HeaderLabel" type="Label" parent="Chapter3/Page1/LeftPage" unique_id=695389934]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.05490196, 0.050980393, 0.05490196, 1)
+theme_override_font_sizes/font_size = 26
+text = "欢迎游玩RegiBeast"
+horizontal_alignment = 1
+
+[node name="ImageContainer" type="CenterContainer" parent="Chapter3/Page1/LeftPage" unique_id=1375311790]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Chapter3/Page1/LeftPage/ImageContainer" unique_id=1152295452]
+modulate = Color(0.8039216, 0.78431374, 0.6509804, 1)
+layout_mode = 2
+texture = ExtResource("3_ihffr")
+
+[node name="ContentLabel" type="Label" parent="Chapter3/Page1/LeftPage" unique_id=51286815]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.047058824, 0.047058824, 0.050980393, 1)
+text = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+clip_text = true
+max_lines_visible = 4
+
+[node name="RightPage" type="VBoxContainer" parent="Chapter3/Page1" unique_id=198912180]
+layout_mode = 2
+
+[node name="ContentLabel" type="Label" parent="Chapter3/Page1/RightPage" unique_id=2009556815]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.047058824, 0.047058824, 0.050980393, 1)
+text = "chapter3aaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+clip_text = true
+max_lines_visible = 12
+
+[node name="Chapter4" type="MarginContainer" parent="." unique_id=1638966672]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 140
+theme_override_constants/margin_top = 280
+theme_override_constants/margin_right = 140
+theme_override_constants/margin_bottom = 300
+
+[node name="Page1" type="HBoxContainer" parent="Chapter4" unique_id=979504408]
+layout_mode = 2
+theme_override_constants/separation = 110
+alignment = 1
+
+[node name="LeftPage" type="VBoxContainer" parent="Chapter4/Page1" unique_id=1115151874]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="HeaderLabel" type="Label" parent="Chapter4/Page1/LeftPage" unique_id=1296440607]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.05490196, 0.050980393, 0.05490196, 1)
+theme_override_font_sizes/font_size = 26
+text = "欢迎游玩RegiBeast"
+horizontal_alignment = 1
+
+[node name="ImageContainer" type="CenterContainer" parent="Chapter4/Page1/LeftPage" unique_id=1629217538]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Chapter4/Page1/LeftPage/ImageContainer" unique_id=28051560]
+modulate = Color(0.8039216, 0.78431374, 0.6509804, 1)
+layout_mode = 2
+texture = ExtResource("3_ihffr")
+
+[node name="ContentLabel" type="Label" parent="Chapter4/Page1/LeftPage" unique_id=2090941436]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.047058824, 0.047058824, 0.050980393, 1)
+text = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+clip_text = true
+max_lines_visible = 4
+
+[node name="RightPage" type="VBoxContainer" parent="Chapter4/Page1" unique_id=244089738]
+layout_mode = 2
+
+[node name="ContentLabel" type="Label" parent="Chapter4/Page1/RightPage" unique_id=1547228345]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.047058824, 0.047058824, 0.050980393, 1)
+text = "chapter4aaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+clip_text = true
+max_lines_visible = 12
+
+[node name="Chapter5" type="MarginContainer" parent="." unique_id=1976461695]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 140
+theme_override_constants/margin_top = 280
+theme_override_constants/margin_right = 140
+theme_override_constants/margin_bottom = 300
+
+[node name="Page1" type="HBoxContainer" parent="Chapter5" unique_id=247644667]
+layout_mode = 2
+theme_override_constants/separation = 110
+alignment = 1
+
+[node name="LeftPage" type="VBoxContainer" parent="Chapter5/Page1" unique_id=1880864372]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="HeaderLabel" type="Label" parent="Chapter5/Page1/LeftPage" unique_id=1707767171]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.05490196, 0.050980393, 0.05490196, 1)
+theme_override_font_sizes/font_size = 26
+text = "欢迎游玩RegiBeast"
+horizontal_alignment = 1
+
+[node name="ImageContainer" type="CenterContainer" parent="Chapter5/Page1/LeftPage" unique_id=1845640169]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Chapter5/Page1/LeftPage/ImageContainer" unique_id=995388920]
+modulate = Color(0.8039216, 0.78431374, 0.6509804, 1)
+layout_mode = 2
+texture = ExtResource("3_ihffr")
+
+[node name="ContentLabel" type="Label" parent="Chapter5/Page1/LeftPage" unique_id=1630095234]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.047058824, 0.047058824, 0.050980393, 1)
+text = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+clip_text = true
+max_lines_visible = 4
+
+[node name="RightPage" type="VBoxContainer" parent="Chapter5/Page1" unique_id=1895763641]
+layout_mode = 2
+
+[node name="ContentLabel" type="Label" parent="Chapter5/Page1/RightPage" unique_id=1059530186]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.047058824, 0.047058824, 0.050980393, 1)
+text = "chapter5aaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+clip_text = true
+max_lines_visible = 12
+
+[node name="PageNoteContainer" type="MarginContainer" parent="." unique_id=1073556586]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 140
+theme_override_constants/margin_top = 280
+theme_override_constants/margin_right = 140
+theme_override_constants/margin_bottom = 300
+
+[node name="LeftPageNote" type="Label" parent="PageNoteContainer" unique_id=1422862698]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(0.24313726, 0.20784314, 0.27450982, 1)
+theme_override_fonts/font = ExtResource("4_tc5cb")
+theme_override_font_sizes/font_size = 24
+text = "1/2"
+
+[node name="RightPageNote" type="Label" parent="PageNoteContainer" unique_id=1738880728]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(0.24313726, 0.20784314, 0.27450982, 1)
+theme_override_fonts/font = ExtResource("4_tc5cb")
+theme_override_font_sizes/font_size = 24
+text = "2/2"
+
+[node name="ButtonsContainer" type="MarginContainer" parent="." unique_id=1829546430]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 140
+theme_override_constants/margin_top = 280
+theme_override_constants/margin_right = 66
+theme_override_constants/margin_bottom = 300
+
+[node name="ChapterButtonsContainer" type="MarginContainer" parent="ButtonsContainer" unique_id=587841999]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ButtonsContainer/ChapterButtonsContainer" unique_id=164452878]
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="QuestionChapter" type="TextureButton" parent="ButtonsContainer/ChapterButtonsContainer/VBoxContainer" unique_id=734454148]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_7hawq")
+stretch_mode = 0
+
+[node name="CrownChapter" type="TextureButton" parent="ButtonsContainer/ChapterButtonsContainer/VBoxContainer" unique_id=1763365153]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_4ssnm")
+stretch_mode = 0
+
+[node name="SwordChapter" type="TextureButton" parent="ButtonsContainer/ChapterButtonsContainer/VBoxContainer" unique_id=1508243643]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_p2sqd")
+stretch_mode = 0
+
+[node name="PotionChapter" type="TextureButton" parent="ButtonsContainer/ChapterButtonsContainer/VBoxContainer" unique_id=250188544]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_5yga2")
+stretch_mode = 0
+
+[node name="SheildChapter" type="TextureButton" parent="ButtonsContainer/ChapterButtonsContainer/VBoxContainer" unique_id=930163342]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_xyfcl")
+stretch_mode = 0
+
+[node name="ChapterTagsContainer" type="MarginContainer" parent="ButtonsContainer" unique_id=430844472]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_right = 9
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ButtonsContainer/ChapterTagsContainer" unique_id=393241506]
+layout_mode = 2
+size_flags_horizontal = 8
+mouse_filter = 2
+
+[node name="QuestionChapter" type="TextureRect" parent="ButtonsContainer/ChapterTagsContainer/VBoxContainer" unique_id=2048915674]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+mouse_filter = 2
+texture = SubResource("AtlasTexture_vccw3")
+
+[node name="CrownChapter" type="TextureRect" parent="ButtonsContainer/ChapterTagsContainer/VBoxContainer" unique_id=1702427468]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+mouse_filter = 2
+texture = SubResource("AtlasTexture_h8bg1")
+
+[node name="SwordChapter" type="TextureRect" parent="ButtonsContainer/ChapterTagsContainer/VBoxContainer" unique_id=662397956]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+mouse_filter = 2
+texture = SubResource("AtlasTexture_08pax")
+
+[node name="PotionChapter" type="TextureRect" parent="ButtonsContainer/ChapterTagsContainer/VBoxContainer" unique_id=928079549]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+mouse_filter = 2
+texture = SubResource("AtlasTexture_26pxl")
+
+[node name="SheildChapter" type="TextureRect" parent="ButtonsContainer/ChapterTagsContainer/VBoxContainer" unique_id=945068446]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+mouse_filter = 2
+texture = SubResource("AtlasTexture_cnlih")
+
+[node name="PageButtonsContainer" type="MarginContainer" parent="ButtonsContainer" unique_id=148369824]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_right = 124
+
+[node name="PrevPage" type="TextureButton" parent="ButtonsContainer/PageButtonsContainer" unique_id=758742949]
+custom_minimum_size = Vector2(96, 48)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+texture_normal = SubResource("AtlasTexture_tc5cb")
+texture_pressed = SubResource("AtlasTexture_i41lg")
+stretch_mode = 0
+
+[node name="NextPage" type="TextureButton" parent="ButtonsContainer/PageButtonsContainer" unique_id=1085706842]
+custom_minimum_size = Vector2(96, 48)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+texture_normal = SubResource("AtlasTexture_fygwt")
+texture_pressed = SubResource("AtlasTexture_ti7qu")
+stretch_mode = 0
+
+[connection signal="pressed" from="ButtonsContainer/PageButtonsContainer/PrevPage" to="." method="_on_prev_page_pressed"]
+[connection signal="pressed" from="ButtonsContainer/PageButtonsContainer/NextPage" to="." method="_on_next_page_pressed"]

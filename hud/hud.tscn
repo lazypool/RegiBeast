@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://drccbh6qlihfj"]
+
+[ext_resource type="Script" uid="uid://cc32ofx7pxv8p" path="res://hud/hud.gd" id="1_ki55g"]
+[ext_resource type="PackedScene" uid="uid://dyg7njhxkxoig" path="res://hud/tutorial/tutorial.tscn" id="2_2gk58"]
+[ext_resource type="Texture2D" uid="uid://c6demu077cex8" path="res://hud/assets/book1.png" id="3_318vg"]
+[ext_resource type="Texture2D" uid="uid://btvdnvuhdlsc3" path="res://hud/assets/book2.png" id="4_w8tcp"]
+
+[node name="Hud" type="Control" unique_id=877435404 node_paths=PackedStringArray("tutorial")]
+visibility_layer = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ki55g")
+tutorial = NodePath("Tutorial")
+
+[node name="Tutorial" parent="." unique_id=606585681 instance=ExtResource("2_2gk58")]
+visible = false
+layout_mode = 1
+
+[node name="TutorialButton" type="TextureButton" parent="." unique_id=1900891105]
+layout_mode = 0
+offset_left = 882.0
+offset_top = 90.0
+offset_right = 946.0
+offset_bottom = 154.0
+texture_normal = ExtResource("3_318vg")
+
+[node name="IllustrationButton" type="TextureButton" parent="." unique_id=1532315174]
+layout_mode = 0
+offset_left = 882.0
+offset_top = 164.0
+offset_right = 946.0
+offset_bottom = 228.0
+texture_normal = ExtResource("4_w8tcp")
+
+[connection signal="pressed" from="TutorialButton" to="." method="_on_tutorial_button_pressed"]
