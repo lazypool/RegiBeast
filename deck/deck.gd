@@ -6,6 +6,8 @@ class_name CardDeck extends Control
 @export var bar_stack: CardStack
 @export var battle_pile: CardPile
 @export var party_pile: CardPile
+@export var battle_icon_sword: Sprite2D
+@export var battle_icon_shield: Sprite2D
 
 var caps: int = 0
 var atks: int = 0
@@ -46,6 +48,11 @@ func update_caps_atks(_caps, _atks) -> void:
 	for i in range(party_pile.cards.size()):
 		var card: Card = party_pile.cards[i]
 		card.suppress(is_attacking and caps + card.caps > 10)
+
+func update_is_atacking(_is_attacking: bool) -> void:
+	is_attacking = _is_attacking
+	battle_icon_sword.visible = is_attacking
+	battle_icon_shield.visible = not is_attacking
 	
 func _build_deck() -> void:
 	for suit in Card.SUIT.values():
