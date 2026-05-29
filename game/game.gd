@@ -90,6 +90,10 @@ func _on_confirm_button_pressed() -> void:
 	if boss_life > 0:
 		is_attacking = not is_attacking
 		card_deck.update_is_attacking(is_attacking)
+		if is_attacking:
+			Events.play_attack_cutscene.emit()
+		else:
+			Events.play_defense_cutscene.emit()
 		for i in range(battle_cards.size()):
 			battle_cards[i].suppress(true)
 		card_deck.update_caps_atks(0, 0)

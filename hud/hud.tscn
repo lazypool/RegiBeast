@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cc32ofx7pxv8p" path="res://hud/hud.gd" id="1_ki55g"]
 [ext_resource type="PackedScene" uid="uid://dyg7njhxkxoig" path="res://hud/tutorial/tutorial.tscn" id="2_2gk58"]
+[ext_resource type="PackedScene" uid="uid://dnwssfpoj6xkv" path="res://hud/cutscene/cutscene.tscn" id="2_svhta"]
 [ext_resource type="Texture2D" uid="uid://c6demu077cex8" path="res://hud/assets/book1.png" id="3_318vg"]
 [ext_resource type="Texture2D" uid="uid://btvdnvuhdlsc3" path="res://hud/assets/book2.png" id="4_w8tcp"]
 
@@ -15,6 +16,10 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ki55g")
 tutorial = NodePath("Tutorial")
+
+[node name="Cutscene" parent="." unique_id=954948974 instance=ExtResource("2_svhta")]
+z_index = 4095
+layout_mode = 1
 
 [node name="Tutorial" parent="." unique_id=606585681 instance=ExtResource("2_2gk58")]
 visible = false

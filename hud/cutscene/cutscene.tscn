@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://dnwssfpoj6xkv"]
+
+[ext_resource type="Script" uid="uid://btuvlyfpokhsg" path="res://hud/cutscene/cutscene.gd" id="1_5wtmf"]
+[ext_resource type="Texture2D" uid="uid://cjc2nvcn0qihw" path="res://hud/cutscene/armor.png" id="2_3hgyq"]
+[ext_resource type="FontFile" uid="uid://d46dnu5sxg8h" path="res://hud/assets/lemizx.ttf" id="3_b24hk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b24hk"]
+atlas = ExtResource("2_3hgyq")
+region = Rect2(8, 5, 139, 189)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aq3ls"]
+atlas = ExtResource("2_3hgyq")
+region = Rect2(164, 25, 147, 173)
+
+[node name="Cutscene" type="Control" unique_id=954948974 node_paths=PackedStringArray("ribbon", "image", "hint")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5wtmf")
+ribbon = NodePath("Ribbon")
+image = NodePath("Image")
+attack_img = SubResource("AtlasTexture_b24hk")
+defense_img = SubResource("AtlasTexture_aq3ls")
+hint = NodePath("HintLabel")
+
+[node name="Ribbon" type="ColorRect" parent="." unique_id=1369063298]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -115.0
+offset_right = -60.0
+offset_bottom = 5.0
+grow_vertical = 2
+
+[node name="Image" type="TextureRect" parent="." unique_id=1438272498]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -69.5
+offset_top = -160.0
+offset_right = 69.5
+offset_bottom = 29.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HintLabel" type="Label" parent="." unique_id=1813849227]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -11.5
+offset_right = 32.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_b24hk")
+theme_override_font_sizes/font_size = 64
+text = "进攻回合"
