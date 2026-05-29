@@ -2,11 +2,10 @@ class_name Game extends Control
 
 @export var confirm_button: Button
 @export var card_deck: CardDeck
+@export var boss_node: Boss
 
-var boss_atks: int = 0:
-	set = _update_boss_atks
-var boss_life: int = 0: 
-	set = _update_boss_life
+var boss_atks: int = 0
+var boss_life: int = 0
 var boss_suit: Card.SUIT:
 	set = _update_boss_suit
 
@@ -30,10 +29,12 @@ func _battle_settlement() -> void:
 		await _play_suit_animation(Card.SUIT.CLUB)
 		attack += suit_points[Card.SUIT.CLUB]
 	boss_life -= attack
+	await boss_node.update_life(boss_life, true)
 	if boss_suit != Card.SUIT.SPADE:
 		await _play_suit_animation(Card.SUIT.SPADE)
 		defend += suit_points[Card.SUIT.SPADE]
 	boss_atks -= defend
+	await boss_node.update_atks(boss_atks, true)
 	if boss_suit != Card.SUIT.HEART:
 		await _play_suit_animation(Card.SUIT.HEART)
 		Events.resurrection_triggered.emit(suit_points[Card.SUIT.HEART])
@@ -43,20 +44,14 @@ func _battle_settlement() -> void:
 
 func _update_boss_info(card: Card) -> void:
 	boss_atks = card.atks
+	boss_node.update_atks(boss_atks, false)
 	boss_life = 2 * boss_atks
+	boss_node.update_life(boss_life, false)
 	boss_suit = card.suit
 	Events.new_boss_created.emit(card)
 	is_attacking = true
 	card_deck.update_is_attacking(true)
 	_update_confirm_button(0, 0)
-
-func _update_boss_atks(_atks: int) -> void:
-	boss_atks = _atks
-	Events.update_boss_attacks.emit(boss_atks)
-
-func _update_boss_life(_life: int) -> void:
-	boss_life = _life
-	Events.update_boss_life.emit(boss_life)
 
 func _update_boss_suit(_suit: Card.SUIT) -> void:
 	boss_suit = _suit

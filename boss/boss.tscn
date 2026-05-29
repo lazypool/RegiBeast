@@ -1,23 +1,30 @@
 [gd_scene format=3 uid="uid://bixabliefp2a"]
 
 [ext_resource type="Script" uid="uid://bdlv176sdv0f0" path="res://boss/boss.gd" id="1_b105h"]
-[ext_resource type="Texture2D" uid="uid://68bplbh6pfqn" path="res://boss/portraits/morgan.png" id="2_yy71b"]
+[ext_resource type="Texture2D" uid="uid://68bplbh6pfqn" path="res://boss/assets/portraits/morgan.png" id="2_yy71b"]
 [ext_resource type="Texture2D" uid="uid://bondtfkk8jy7" path="res://card/artwork/basic.svg" id="3_yy71b"]
 [ext_resource type="PackedScene" uid="uid://tlpm7s52url6" path="res://boss/diaglog/diaglog.tscn" id="4_270ai"]
+[ext_resource type="Texture2D" uid="uid://cj2xuahjh1sxs" path="res://boss/assets/boom.png" id="4_hcu6l"]
+[ext_resource type="Texture2D" uid="uid://dvinhrftac04j" path="res://boss/assets/broken.png" id="6_ti23b"]
+[ext_resource type="FontFile" uid="uid://cupk0cix07nvu" path="res://boss/assets/childfun.ttf" id="7_205ta"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_yy71b"]
 atlas = ExtResource("2_yy71b")
 region = Rect2(248, 232, 288, 304)
 
-[node name="Boss" type="Control" unique_id=1094173750 node_paths=PackedStringArray("attack_label", "life_label", "suit_sprite", "diaglog_buddle")]
+[node name="Boss" type="Control" unique_id=1094173750 node_paths=PackedStringArray("attack_label", "life_label", "suit_sprite", "diaglog_buddle", "boom_sprite", "broken_sprite")]
 custom_minimum_size = Vector2(400, 400)
 layout_mode = 3
 anchors_preset = 0
+offset_right = 400.0
+offset_bottom = 400.0
 script = ExtResource("1_b105h")
-attack_label = NodePath("BossContainer/HBoxContainer/BossAttackLabel")
-life_label = NodePath("BossContainer/HBoxContainer/BossLifeLabel")
+attack_label = NodePath("BossContainer/HBoxContainer/AttackContainer/BossAttackLabel")
+life_label = NodePath("BossContainer/HBoxContainer/LifeContainer/BossLifeLabel")
 suit_sprite = NodePath("BossContainer/BossPortrait/MarginContainer/CenterContainer/SuitSprite2D")
 diaglog_buddle = NodePath("DiaglogBubble")
+boom_sprite = NodePath("BossContainer/HBoxContainer/BoomSprite2D")
+broken_sprite = NodePath("BossContainer/HBoxContainer/BrokenSprite2D")
 
 [node name="BossContainer" type="VBoxContainer" parent="." unique_id=682570391]
 layout_mode = 1
@@ -63,15 +70,51 @@ layout_mode = 2
 theme_override_constants/separation = 80
 alignment = 1
 
-[node name="BossLifeLabel" type="Label" parent="BossContainer/HBoxContainer" unique_id=1549922306]
-layout_mode = 2
-theme_override_font_sizes/font_size = 64
-text = "  "
+[node name="BoomSprite2D" type="Sprite2D" parent="BossContainer/HBoxContainer" unique_id=114759630]
+position = Vector2(55, 17)
+scale = Vector2(1.21875, 1.35)
+texture = ExtResource("4_hcu6l")
 
-[node name="BossAttackLabel" type="Label" parent="BossContainer/HBoxContainer" unique_id=1917421964]
+[node name="BrokenSprite2D" type="Sprite2D" parent="BossContainer/HBoxContainer" unique_id=1980381131]
+position = Vector2(236, 15)
+texture = ExtResource("6_ti23b")
+flip_h = true
+
+[node name="LifeContainer" type="VBoxContainer" parent="BossContainer/HBoxContainer" unique_id=1282439977]
 layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="BossLifeLabel" type="Label" parent="BossContainer/HBoxContainer/LifeContainer" unique_id=1549922306]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("7_205ta")
 theme_override_font_sizes/font_size = 64
-text = "  "
+text = "-1"
+horizontal_alignment = 1
+
+[node name="TextLabel" type="Label" parent="BossContainer/HBoxContainer/LifeContainer" unique_id=1104525777]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("7_205ta")
+text = "生命值"
+horizontal_alignment = 1
+
+[node name="AttackContainer" type="VBoxContainer" parent="BossContainer/HBoxContainer" unique_id=1153067875]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="BossAttackLabel" type="Label" parent="BossContainer/HBoxContainer/AttackContainer" unique_id=1917421964]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("7_205ta")
+theme_override_font_sizes/font_size = 64
+text = "-1"
+horizontal_alignment = 1
+
+[node name="TextLabel" type="Label" parent="BossContainer/HBoxContainer/AttackContainer" unique_id=1582826417]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("7_205ta")
+text = "攻击力"
+horizontal_alignment = 1
 
 [node name="DiaglogBubble" parent="." unique_id=398160388 instance=ExtResource("4_270ai")]
 layout_mode = 1

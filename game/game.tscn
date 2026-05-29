@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bixabliefp2a" path="res://boss/boss.tscn" id="3_h7iqs"]
 [ext_resource type="PackedScene" uid="uid://drccbh6qlihfj" path="res://hud/hud.tscn" id="4_4fuuu"]
 
-[node name="Game" type="Control" unique_id=1444422872 node_paths=PackedStringArray("confirm_button", "card_deck")]
+[node name="Game" type="Control" unique_id=1444422872 node_paths=PackedStringArray("confirm_button", "card_deck", "boss_node")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -15,6 +15,7 @@ grow_vertical = 2
 script = ExtResource("1_l1rk1")
 confirm_button = NodePath("ConfirmButton")
 card_deck = NodePath("CardDeck")
+boss_node = NodePath("Boss")
 
 [node name="Hud" parent="." unique_id=877435404 instance=ExtResource("4_4fuuu")]
 layout_mode = 1
@@ -38,8 +39,8 @@ mouse_filter = 2
 [node name="Boss" parent="." unique_id=1094173750 instance=ExtResource("3_h7iqs")]
 layout_mode = 0
 offset_left = 400.0
-offset_top = 140.0
+offset_top = 100.0
 offset_right = 800.0
-offset_bottom = 540.0
+offset_bottom = 500.0
 
 [connection signal="pressed" from="ConfirmButton" to="." method="_on_confirm_button_pressed"]

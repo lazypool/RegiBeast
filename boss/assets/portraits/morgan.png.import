@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://68bplbh6pfqn"
-path="res://.godot/imported/morgan.png-039c930b41abef164c1fef9e8b8e3bdf.ctex"
+path="res://.godot/imported/morgan.png-b54e3d9231925a598cbd1895adcfa1fd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://boss/portraits/morgan.png"
-dest_files=["res://.godot/imported/morgan.png-039c930b41abef164c1fef9e8b8e3bdf.ctex"]
+source_file="res://boss/assets/portraits/morgan.png"
+dest_files=["res://.godot/imported/morgan.png-b54e3d9231925a598cbd1895adcfa1fd.ctex"]
 
 [params]
 
