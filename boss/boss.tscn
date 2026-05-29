@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bdlv176sdv0f0" path="res://boss/boss.gd" id="1_b105h"]
 [ext_resource type="Texture2D" uid="uid://68bplbh6pfqn" path="res://boss/assets/portraits/morgan.png" id="2_yy71b"]
-[ext_resource type="Texture2D" uid="uid://bondtfkk8jy7" path="res://card/artwork/basic.svg" id="3_yy71b"]
+[ext_resource type="Texture2D" uid="uid://bondtfkk8jy7" path="res://card/assets/basic.svg" id="3_yy71b"]
 [ext_resource type="PackedScene" uid="uid://tlpm7s52url6" path="res://boss/diaglog/diaglog.tscn" id="4_270ai"]
 [ext_resource type="Texture2D" uid="uid://cj2xuahjh1sxs" path="res://boss/assets/boom.png" id="4_hcu6l"]
 [ext_resource type="Texture2D" uid="uid://dvinhrftac04j" path="res://boss/assets/broken.png" id="6_ti23b"]

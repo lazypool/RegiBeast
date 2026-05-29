@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://byv5sjgfq2mpc"]
 
 [ext_resource type="Script" uid="uid://byko6ofdjffos" path="res://card/card.gd" id="1_4k7q8"]
-[ext_resource type="Texture2D" uid="uid://bondtfkk8jy7" path="res://card/artwork/basic.svg" id="1_ivai2"]
+[ext_resource type="Texture2D" uid="uid://bondtfkk8jy7" path="res://card/assets/basic.svg" id="1_ivai2"]
 [ext_resource type="Texture2D" uid="uid://gukrmvij0upx" path="res://icon.svg" id="2_nwofj"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5k631"]
